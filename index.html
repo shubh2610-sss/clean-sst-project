@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Governance Model | Clean Cities, Strong Communities</title>
+<style>
+:root{--ink:#10251f;--muted:#587068;--green:#087f5b;--lime:#b7e4c7;--cream:#f5f8f2;--gold:#e9b949;--white:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:#071c17;color:var(--ink);overflow:hidden}
+.deck{height:100%;width:100%;position:relative}.slide{position:absolute;inset:0;display:none;padding:5.2vh 6vw 8vh;background:linear-gradient(135deg,#f8fbf6,#eaf4ed);overflow:auto}
+.slide.active{display:flex;flex-direction:column;animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font-size:clamp(11px,1vw,14px);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-.055em;margin-bottom:22px;max-width:950px}
+h2{font-size:clamp(30px,4vw,54px);letter-spacing:-.04em;line-height:1.02;margin-bottom:12px}
+h3{font-size:clamp(17px,1.7vw,23px);margin-bottom:10px}
+p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
+.subtitle{font-size:clamp(17px,2vw,24px);max-width:700px;color:#46665b}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:#dff2e5;color:#086044;font-weight:800;font-size:12px;letter-spacing:.06em}
+.hero{justify-content:center;background:radial-gradient(circle at 80% 20%,#bce5c9 0,transparent 29%),linear-gradient(120deg,#f7fbf5 0%,#e1f1e6 60%,#c8e6d1 100%)}
+.hero:after{content:"";position:absolute;width:38vw;height:38vw;border:1px solid #8ac7a0;border-radius:50%;right:-9vw;bottom:-18vw;box-shadow:0 0 0 35px #d8eddf,0 0 0 70px #e6f4e9}
+.hero-art{position:absolute;right:8vw;bottom:12vh;width:28vw;max-width:390px;aspect-ratio:1;border-radius:46% 54% 52% 48%;background:linear-gradient(145deg,#0d7654,#063c31);display:grid;place-items:center;color:#d9f4df;font-size:clamp(70px,11vw,150px);box-shadow:0 25px 70px #124e3833;transform:rotate(-8deg)}
+.hero .content{position:relative;z-index:1}.hero h1 span{color:var(--green)}.hero .subtitle{max-width:620px}
+.meta{margin-top:35px;display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{background:#ffffffd9;border:1px solid #d9e9dd;border-radius:20px;padding:22px;box-shadow:0 10px 30px #16452b0b}
+.card p:last-child,.card ul:last-child{margin-bottom:0}.card ul{padding-left:19px;margin:8px 0 0}
+.card li{margin:6px 0}.wide{grid-column:1/-1}
+.pill{display:inline-block;border-radius:8px;background:#e7f5eb;padding:6px 9px;font-size:11px;font-weight:800;color:#08704e;margin-bottom:10px}
+.cityhead{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.citynum{font-size:clamp(42px,6vw,74px);font-weight:900;color:#c4dfcb;letter-spacing:-.06em}
+.rank{background:#0c6c4c;color:white;border-radius:16px;padding:14px 18px;min-width:190px}
+.rank strong{display:block;font-size:23px}.rank small{opacity:.85;line-height:1.35;display:block;margin-top:4px}
+.cityline{height:5px;background:linear-gradient(90deg,#0c8059,#a7dcb6);border-radius:9px;margin:18px 0}
+.note{border-left:4px solid var(--gold);padding:12px 15px;background:#fff8e6;border-radius:0 12px 12px 0;font-size:13px;color:#66552c;line-height:1.5;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{padding:17px;border-radius:16px;background:#0b503d;color:white}.stat b{display:block;font-size:clamp(24px,3vw,38px)}.stat span{font-size:12px;color:#d5f0df}
+.quote{font-size:clamp(25px,3.3vw,43px);line-height:1.2;letter-spacing:-.035em;font-weight:800;max-width:900px;color:#164b39}
+.footer{position:absolute;bottom:25px;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:center;color:#668077;font-size:11px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.controls{position:fixed;z-index:20;bottom:18px;right:22px;display:flex;gap:8px;align-items:center}
+.controls button{border:0;background:#0a5b43;color:white;border-radius:50px;padding:11px 17px;font-weight:800;cursor:pointer;box-shadow:0 5px 18px #062c2050}
+.controls button:disabled{opacity:.35;cursor:not-allowed}.counter{color:#e4f2e8;font-size:12px;min-width:52px;text-align:center}
+.progress{position:fixed;top:0;left:0;height:4px;background:#a6dfb5;z-index:30;width:0;transition:width .3s}
+.sources a{color:#087653;overflow-wrap:anywhere}.sources li{margin-bottom:10px}
+@media(max-width:760px){.slide{padding:35px 22px 90px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.hero-art{opacity:.18;width:60vw;right:-8vw;bottom:10vh}.cityhead{display:block}.rank{margin-top:12px}.stats{grid-template-columns:1fr}.footer{left:22px;right:22px;bottom:16px}.controls{right:12px;bottom:12px}.controls button{padding:10px 13px}}
+@media print{html,body{overflow:visible;background:white}.slide{position:relative;display:flex!important;min-height:100vh;page-break-after:always}.controls,.progress{display:none}}
+</style>
+</head>
+<body>
+
+<div class="intro-screen" id="introScreen" aria-label="Presentation introduction">
+  <div class="intro-glow"></div>
+  <div class="intro-content">
+    <div class="intro-eyebrow">A STORY OF CHANGE · INDIA</div>
+    <div class="intro-title">THE FUTURE<br><span>IS CLEAN.</span></div>
+    <div class="intro-subtitle">GOOD GOVERNANCE MODEL</div>
+    <div class="intro-rule"><span id="introProgress"></span></div>
+    <div class="intro-loading" id="introLoading">PREPARING YOUR PRESENTATION <b>0%</b></div>
+    <div class="intro-presenter">FIVE CITIES. ONE SHARED RESPONSIBILITY.</div>
+    <button class="intro-start" id="startPresentation" type="button">ENTER THE PRESENTATION <span>→</span></button>
+    <div class="intro-hint">Touch the button or press Enter</div>
+  </div>
+</div>
+<style>
+.intro-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#174c38 0,#071d17 42%,#020806 100%);color:#f4fff6;transition:opacity .9s ease,visibility .9s ease}
+.intro-screen:before,.intro-screen:after{content:"";position:absolute;left:0;width:100%;height:8vh;background:#010403;z-index:2;pointer-events:none}.intro-screen:before{top:0}.intro-screen:after{bottom:0}
+.intro-screen .intro-content{animation:introRise 1.5s cubic-bezier(.2,.8,.2,1) both}
+.intro-screen .intro-title{animation:titleReveal 1.8s .15s both;text-shadow:0 12px 50px #0008}
+@keyframes titleReveal{from{opacity:0;letter-spacing:.12em;filter:blur(12px);transform:scale(1.05)}to{opacity:1;letter-spacing:-.055em;filter:blur(0);transform:scale(1)}}
+.intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-glow{position:absolute;width:min(70vw,760px);aspect-ratio:1;border:1px solid #8bd5a044;border-radius:50%;right:-18%;bottom:-50%;box-shadow:0 0 0 45px #8bd5a018,0 0 0 95px #8bd5a010}
+.intro-content{position:relative;z-index:1;width:min(850px,88vw);text-align:center;padding:30px 0;animation:introRise .9s ease both}
+@keyframes introRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.intro-eyebrow{font-size:11px;letter-spacing:.25em;font-weight:800;color:#b9e9c6;margin-bottom:20px}
+.intro-title{font-size:clamp(36px,7vw,78px);font-weight:950;line-height:.98;letter-spacing:-.055em}
+.intro-title span{color:#9de0b0;text-shadow:0 0 35px #72d99a44}
+.intro-subtitle{font-size:clamp(13px,1.7vw,18px);letter-spacing:.18em;text-transform:uppercase;color:#c7e8d0;margin-top:22px}
+.intro-rule{height:4px;background:#ffffff22;border-radius:20px;width:min(380px,70vw);margin:34px auto 12px;overflow:hidden}
+.intro-rule span{display:block;height:100%;width:0;background:linear-gradient(90deg,#75d99a,#d5f4a7);border-radius:20px;transition:width .12s linear}
+.intro-loading{font-size:10px;letter-spacing:.17em;color:#a9cbbb}
+.intro-loading b{color:#e6ffeb;margin-left:7px}
+.intro-presenter{margin-top:32px;font-size:10px;letter-spacing:.25em;color:#b4d9c1}
+.intro-start{margin-top:28px;border:0;border-radius:50px;padding:14px 24px;background:#b9e9c6;color:#073c2b;font-weight:900;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 30px #0004;transition:transform .2s,background .2s}
+.intro-start:hover{transform:translateY(-2px);background:#d4f4dc}
+.intro-start span{font-size:18px;margin-left:12px}
+.intro-hint{font-size:10px;color:#8fb7a0;margin-top:12px;letter-spacing:.08em}
+@media(max-width:600px){.intro-content{padding:18px 0}.intro-rule{margin-top:26px}.intro-presenter{margin-top:25px}}
+</style>
+
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+<section class="slide hero active">
+ <div class="content">
+  <div class="kicker">Good Governance Model · School Presentation</div>
+  <h1>Clean Cities.<br><span>Strong Communities.</span></h1>
+  <p class="subtitle">How local governments and citizens work together to build cleaner, healthier and more responsible Indian cities.</p>
+  <div class="meta"><span class="tag">🇮🇳 CLEAN INDIA, GREEN INDIA</span><span class="tag">5 CITY CASE STUDIES</span></div>
+ </div>
+ <div class="hero-art">✦</div>
+ <div class="footer"><span>Good Governance Model</span><span>01 / 10</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">01 · The foundation</div><h2>What is good governance?</h2>
+ <p class="subtitle">Good governance means managing public resources and services in a fair, transparent, accountable and effective way.</p>
+ <div class="grid">
+  <article class="card"><span class="pill">01 · ACCOUNTABILITY</span><h3>Responsible institutions</h3><p>Municipal bodies plan services, use public funds carefully and answer citizens' concerns.</p></article>
+  <article class="card"><span class="pill">02 · PARTICIPATION</span><h3>People are partners</h3><p>Residents, schools, businesses and community groups help shape local cleanliness efforts.</p></article>
+  <article class="card"><span class="pill">03 · TRANSPARENCY</span><h3>Open information</h3><p>Clear service schedules, complaint channels and public reporting build trust.</p></article>
+  <article class="card"><span class="pill">04 · EFFECTIVENESS</span><h3>Reliable services</h3><p>Waste collection, segregation, recycling, public toilets and safe sanitation must work every day.</p></article>
+ </div>
+ <div class="stats"><div class="stat"><b>4,751</b><span>urban local bodies assessed in Swachh Survekshan 2025–26</span></div><div class="stat"><b>27 million</b><span>citizen feedback contributions in the 2025–26 survey</span></div><div class="stat"><b>10</b><span>assessment sections in the national survey</span></div></div>
+ <div class="footer"><span>Good governance = systems + citizens</span><span>02 / 10</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">02 · City case study</div><div class="cityhead"><div><h2>Imphal</h2><p class="subtitle">Manipur · A clean city begins with strong neighbourhood action.</p></div><div class="citynum">01</div></div><div class="cityline"></div>
+ <div class="grid">
+  <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Imphal Municipal Corporation</h3><ul><li>Organises municipal solid-waste collection and street sanitation.</li><li>Supports waste segregation, transport and disposal systems under Swachh Bharat Mission–Urban.</li><li>Maintains public spaces and coordinates sanitation services with state agencies.</li></ul></article>
+  <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>Every household matters</h3><ul><li>Separate wet and dry waste before collection.</li><li>Join ward-level cleanliness drives and report overflowing bins or missed collection.</li><li>Keep markets, drains and public places free from litter and plastic.</li></ul></article>
+  <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>How to read the result</h3><p>No verified city-specific national rank for Imphal is quoted here. Swachh Survekshan ranks cities in population categories and publishes results by edition; a rank should be added only after checking the official city result.</p><div class="note">Good governance focus: reliable door-to-door collection, segregation at source, and stronger ward-level monitoring.</div></article>
+ </div><div class="footer"><span>Imphal · Manipur</span><span>03 / 10</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">03 · City case study</div><div class="cityhead"><div><h2>Chandigarh</h2><p class="subtitle">Union Territory · Planned urban services and sanitation-worker safety.</p></div><div class="citynum">02</div></div><div class="cityline"></div>
+ <div class="grid">
+  <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Municipal Corporation Chandigarh</h3><ul><li>Runs municipal waste collection, road sweeping and sanitation services.</li><li>Promotes source segregation, composting and scientific processing of municipal waste.</li><li>Uses ward-level services and public communication to improve cleanliness.</li></ul></article>
+  <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>Clean sectors, shared responsibility</h3><ul><li>Residents' welfare associations can coordinate with ward offices.</li><li>Households should hand over segregated waste and avoid littering.</li><li>Schools, markets and resident groups can organise awareness and clean-up drives.</li></ul></article>
+  <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>National recognition</h3><p><b>Swachh Survekshan 2023:</b> Chandigarh received the <b>Best SafaiMitra Surakshit Sheher</b> recognition, highlighting the importance of sanitation-worker safety.</p><div class="note">This is an award category, not an overall all-India cleanliness rank. Chandigarh is a Union Territory, not part of Punjab.</div></article>
+ </div><div class="footer"><span>Chandigarh · Union Territory</span><span>04 / 10</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">04 · City case study</div><div class="cityhead"><div><h2>Patna</h2><p class="subtitle">Bihar · Improving sanitation through services, water management and citizen action.</p></div><div class="citynum">03</div></div><div class="cityline"></div>
+ <div class="grid">
+  <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Patna Municipal Corporation</h3><ul><li>Coordinates door-to-door collection, street cleaning and municipal waste management.</li><li>Works on waste segregation, processing and sanitation infrastructure.</li><li>Supports safe sewage and septic-tank management and public sanitation.</li></ul></article>
+  <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>Cleaner streets and riverfronts</h3><ul><li>Segregate household waste and give it to authorised collectors.</li><li>Keep drains and public spaces free of plastic and dumped waste.</li><li>Use complaint channels and take part in ward cleanliness campaigns.</li></ul></article>
+  <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>Swachh Survekshan 2023</h3><p><b>Rank 77 among 446 major cities</b> (population above one lakh), as reported in January 2024. Patna also received a <b>Water Plus</b> certification in that edition, recognising safe wastewater and sanitation practices.</p><div class="note">Rank is edition-specific: it is the 2023 result, not a current 2025–26 rank.</div></article>
+ </div><div class="footer"><span>Patna · Bihar</span><span>05 / 10</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">05 · City case study</div><div class="cityhead"><div><h2>Itanagar</h2><p class="subtitle">Arunachal Pradesh · Clean surroundings in a growing hill-capital region.</p></div><div class="citynum">04</div></div><div class="cityline"></div>
+ <div class="grid">
+  <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Itanagar Municipal Corporation</h3><ul><li>Plans municipal waste collection, street cleaning and public sanitation.</li><li>Can strengthen segregation, composting and safe transfer of collected waste.</li><li>Needs coordinated action to prevent litter and protect drains and waterways.</li></ul></article>
+  <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>Protect the hill environment</h3><ul><li>Keep plastic and household waste out of drains and streams.</li><li>Use community clean-up drives in markets, neighbourhoods and public areas.</li><li>Separate biodegradable waste for composting wherever facilities are available.</li></ul></article>
+  <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>Rank verification</h3><p>No verified city-specific national rank for Itanagar is quoted here. Its progress should be assessed using the official Swachh Survekshan city result for the relevant edition and population category.</p><div class="note">Good governance focus: dependable collection routes, suitable waste-processing capacity and preventing litter from entering natural drainage systems.</div></article>
+ </div><div class="footer"><span>Itanagar · Arunachal Pradesh</span><span>06 / 10</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">06 · City case study</div><div class="cityhead"><div><h2>Hyderabad</h2><p class="subtitle">Telangana · Large-scale municipal operations and citizen-led waste discipline.</p></div><div class="citynum">05</div></div><div class="cityline"></div>
+ <div class="grid">
+  <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Greater Hyderabad Municipal Corporation</h3><ul><li>Manages large-scale door-to-door waste collection and street sweeping.</li><li>Uses sanitation teams and municipal systems for waste transport and processing.</li><li>Promotes segregation, recycling, public toilets and cleaner public spaces.</li></ul></article>
+  <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>A city-wide effort</h3><ul><li>Residents should segregate wet, dry and domestic hazardous waste.</li><li>Communities, schools and businesses can reduce single-use plastic.</li><li>Citizens can report missed collection and illegal dumping to civic authorities.</li></ul></article>
+  <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>Swachh Survekshan 2023</h3><p><b>Hyderabad was reported as India's 9th cleanest city</b> in the 2023 survey and received a <b>5-star Garbage-Free City</b> rating, according to contemporary reporting.</p><div class="note">These are 2023 results. Do not present them as the latest 2025–26 rank.</div></article>
+ </div><div class="footer"><span>Hyderabad · Telangana</span><span>07 / 10</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">07 · What the five cities teach us</div><h2>One goal. Different local solutions.</h2>
+ <p class="subtitle">Every city has a different geography, population and infrastructure—but the foundations of good governance remain the same.</p>
+ <div class="grid">
+  <article class="card"><span class="pill">GOOD GOVERNANCE</span><h3>Strong municipal systems</h3><p>Plan collection routes, maintain equipment, process waste scientifically and publish clear service information.</p></article>
+  <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>Responsible citizens</h3><p>Segregate waste, reduce plastic, use public facilities responsibly and report problems.</p></article>
+  <article class="card"><span class="pill">INCLUSION</span><h3>Respect sanitation workers</h3><p>Provide protective equipment, safe working conditions, training and dignity to every sanitation worker.</p></article>
+  <article class="card"><span class="pill">MEASUREMENT</span><h3>Track real outcomes</h3><p>Measure collection coverage, segregation, waste processing, clean public spaces and citizen feedback—not just slogans.</p></article>
+ </div>
+ <div class="note">Ranking note: Swachh Survekshan 2025–26 uses population categories and multiple award categories. A single rank cannot fairly compare every city. The city-specific older results shown in this presentation are clearly labelled by year.</div>
+ <div class="footer"><span>Comparison · Shared lessons</span><span>08 / 10</span></div>
+</section>
+
+<section class="slide hero">
+ <div class="content">
+  <div class="kicker">08 · Conclusion</div>
+  <h2 style="font-size:clamp(42px,6vw,76px);max-width:900px">Cleanliness is not a one-day campaign.<br><span style="color:#087f5b">It is a daily habit.</span></h2>
+  <p class="quote">“A clean city is built when a responsible government meets an active and aware community.”</p>
+  <p class="subtitle" style="margin-top:22px">Imphal, Chandigarh, Patna, Itanagar and Hyderabad show why municipal planning, citizen participation and respect for sanitation workers must go together.</p>
+  <div class="meta"><span class="tag">BE RESPONSIBLE</span><span class="tag">KEEP IT CLEAN</span><span class="tag">MAKE INDIA PROUD</span></div>
+ </div>
+ <div class="hero-art">🌱</div>
+ <div class="footer"><span>Thank you</span><span>09 / 10</span></div>
+</section>
+
+<section class="slide sources">
+ <div class="kicker">References · Fact checking</div><h2>Sources & ranking notes</h2>
+ <p class="subtitle">Use these references to verify survey methods, awards and city-specific results.</p>
+ <div class="card">
+  <ol>
+   <li><b>Ministry of Housing and Urban Affairs / Press Information Bureau.</b> Swachh Survekshan Awards 2025–26 and result framework. <a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2335207&lang=2&reg=3" target="_blank">Official release</a></li>
+   <li><b>PIB.</b> Swachh Survekshan 2025–26 assessment and citizen participation. <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2336057&lang=1&reg=3" target="_blank">Official results announcement</a></li>
+   <li><b>PIB.</b> Swachh Survekshan Awards 2023, including Chandigarh's SafaiMitra Surakshit Sheher recognition. <a href="https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1995159&lang=2&reg=48" target="_blank">Official release</a></li>
+   <li><b>The Times of India, Patna.</b> Patna ranked 77th among 446 major cities in Swachh Survekshan 2023; Water Plus certification. <a href="https://timesofindia.indiatimes.com/city/patna/patna-ranks-77th-in-cleanliness-survey-swachh-survekshan-2023/articleshow/106745730.cms" target="_blank">Read report</a></li>
+   <li><b>Swachh Bharat Mission–Urban.</b> Swachh Survekshan 2023 media coverage reporting Hyderabad's 9th-place result and 5-star Garbage-Free City rating. <a href="https://sbmurban.org/storage/app/media/Swachh_Survekshan_2023_Media_Coverage_Report.pdf" target="_blank">Media coverage report (PDF)</a></li>
+  </ol>
+ </div>
+ <div class="note">Important: The latest national survey is 2025–26. This deck does not invent current ranks for Imphal or Itanagar; older city results are labelled with their survey year. Verify each city's latest detailed dashboard entry before quoting a 2025–26 rank.</div>
+ <div style="margin-top:24px;padding:20px 22px;border-radius:18px;background:linear-gradient(110deg,#0b6247,#123b2e);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><div style="font-size:10px;letter-spacing:.2em;color:#bde8ca;font-weight:800">MADE BY</div><div style="font-size:clamp(22px,3vw,34px);font-weight:900;letter-spacing:.04em;margin-top:5px">SHUBH DODIYA</div></div></div>
+ <div class="footer"><span>References · Made by Shubh Dodiya</span><span>10 / 10</span></div>
+</section>
+</main>
+<div class="controls">
+ <button id="prev" aria-label="Previous slide">← Back</button><span class="counter" id="counter">1 / 10</span><button id="next" aria-label="Next slide">Next →</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let current=0;
+const counter=document.getElementById('counter'),progress=document.getElementById('progress');
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));counter.textContent=`${current+1} / ${slides.length}`;progress.style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;}
+document.getElementById('prev').addEventListener('click',()=>show(current-1));
+document.getElementById('next').addEventListener('click',()=>show(current+1));
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+show(0);
+
+const introScreen=document.getElementById('introScreen');
+const introBar=document.getElementById('introProgress');
+const introLoading=document.getElementById('introLoading');
+const startButton=document.getElementById('startPresentation');
+let introValue=0;
+const introTimer=setInterval(()=>{
+  introValue=Math.min(100,introValue+4);
+  introBar.style.width=introValue+'%';
+  introLoading.innerHTML=`PREPARING YOUR PRESENTATION <b>${introValue}%</b>`;
+  if(introValue>=100){clearInterval(introTimer);introLoading.innerHTML='PRESENTATION READY <b>100%</b>';}
+},55);
+function beginPresentation(){introScreen.classList.add('hide');}
+startButton.addEventListener('click',beginPresentation);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&& !introScreen.classList.contains('hide'))beginPresentation();});
+
+</script>
+</body></html>
