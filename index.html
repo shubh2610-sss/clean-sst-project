@@ -42,6 +42,15 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
 .controls button:disabled{opacity:.35;cursor:not-allowed}.counter{color:#e4f2e8;font-size:12px;min-width:52px;text-align:center}
 .progress{position:fixed;top:0;left:0;height:4px;background:#a6dfb5;z-index:30;width:0;transition:width .3s}
 .sources a{color:#087653;overflow-wrap:anywhere}.sources li{margin-bottom:10px}
+
+.roster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;max-width:1000px}
+.roster-item{display:flex;align-items:center;gap:15px;padding:17px 19px;border-radius:17px;background:#ffffffd9;border:1px solid #d9e9dd;box-shadow:0 10px 30px #16452b0b}
+.roll{width:45px;height:45px;flex:0 0 45px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#0d7654,#063c31);color:#fff;font-size:18px;font-weight:900}
+.student{font-size:clamp(17px,1.8vw,23px);font-weight:800;color:#164b39}
+.made-by{margin-top:auto;padding-top:24px;color:#628075;font-size:11px;font-weight:800;letter-spacing:.2em}
+.made-by strong{display:block;margin-top:7px;color:#0b6247;font-size:clamp(22px,3vw,34px);letter-spacing:.04em}
+@media(max-width:760px){.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.roster-item{padding:12px}.roll{width:38px;height:38px;flex-basis:38px}}
+
 @media(max-width:760px){.slide{padding:35px 22px 90px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.hero-art{opacity:.18;width:60vw;right:-8vw;bottom:10vh}.cityhead{display:block}.rank{margin-top:12px}.stats{grid-template-columns:1fr}.footer{left:22px;right:22px;bottom:16px}.controls{right:12px;bottom:12px}.controls button{padding:10px 13px}}
 @media print{html,body{overflow:visible;background:white}.slide{position:relative;display:flex!important;min-height:100vh;page-break-after:always}.controls,.progress{display:none}}
 </style>
@@ -97,7 +106,7 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   <div class="meta"><span class="tag">🇮🇳 CLEAN INDIA, GREEN INDIA</span><span class="tag">5 CITY CASE STUDIES</span></div>
  </div>
  <div class="hero-art">✦</div>
- <div class="footer"><span>Good Governance Model</span><span>01 / 10</span></div>
+ <div class="footer"><span>Good Governance Model</span><span>01 / 11</span></div>
 </section>
 
 <section class="slide">
@@ -110,7 +119,7 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   <article class="card"><span class="pill">04 · EFFECTIVENESS</span><h3>Reliable services</h3><p>Waste collection, segregation, recycling, public toilets and safe sanitation must work every day.</p></article>
  </div>
  <div class="stats"><div class="stat"><b>4,751</b><span>urban local bodies assessed in Swachh Survekshan 2025–26</span></div><div class="stat"><b>27 million</b><span>citizen feedback contributions in the 2025–26 survey</span></div><div class="stat"><b>10</b><span>assessment sections in the national survey</span></div></div>
- <div class="footer"><span>Good governance = systems + citizens</span><span>02 / 10</span></div>
+ <div class="footer"><span>Good governance = systems + citizens</span><span>02 / 11</span></div>
 </section>
 
 <section class="slide">
@@ -119,7 +128,7 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Imphal Municipal Corporation</h3><ul><li>Organises municipal solid-waste collection and street sanitation.</li><li>Supports waste segregation, transport and disposal systems under Swachh Bharat Mission–Urban.</li><li>Maintains public spaces and coordinates sanitation services with state agencies.</li></ul></article>
   <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>Every household matters</h3><ul><li>Separate wet and dry waste before collection.</li><li>Join ward-level cleanliness drives and report overflowing bins or missed collection.</li><li>Keep markets, drains and public places free from litter and plastic.</li></ul></article>
   <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>How to read the result</h3><p>No verified city-specific national rank for Imphal is quoted here. Swachh Survekshan ranks cities in population categories and publishes results by edition; a rank should be added only after checking the official city result.</p><div class="note">Good governance focus: reliable door-to-door collection, segregation at source, and stronger ward-level monitoring.</div></article>
- </div><div class="footer"><span>Imphal · Manipur</span><span>03 / 10</span></div>
+ </div><div class="footer"><span>Imphal · Manipur</span><span>03 / 11</span></div>
 </section>
 
 <section class="slide">
@@ -128,7 +137,7 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Municipal Corporation Chandigarh</h3><ul><li>Runs municipal waste collection, road sweeping and sanitation services.</li><li>Promotes source segregation, composting and scientific processing of municipal waste.</li><li>Uses ward-level services and public communication to improve cleanliness.</li></ul></article>
   <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>Clean sectors, shared responsibility</h3><ul><li>Residents' welfare associations can coordinate with ward offices.</li><li>Households should hand over segregated waste and avoid littering.</li><li>Schools, markets and resident groups can organise awareness and clean-up drives.</li></ul></article>
   <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>National recognition</h3><p><b>Swachh Survekshan 2023:</b> Chandigarh received the <b>Best SafaiMitra Surakshit Sheher</b> recognition, highlighting the importance of sanitation-worker safety.</p><div class="note">This is an award category, not an overall all-India cleanliness rank. Chandigarh is a Union Territory, not part of Punjab.</div></article>
- </div><div class="footer"><span>Chandigarh · Union Territory</span><span>04 / 10</span></div>
+ </div><div class="footer"><span>Chandigarh · Union Territory</span><span>04 / 11</span></div>
 </section>
 
 <section class="slide">
@@ -137,7 +146,7 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Patna Municipal Corporation</h3><ul><li>Coordinates door-to-door collection, street cleaning and municipal waste management.</li><li>Works on waste segregation, processing and sanitation infrastructure.</li><li>Supports safe sewage and septic-tank management and public sanitation.</li></ul></article>
   <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>Cleaner streets and riverfronts</h3><ul><li>Segregate household waste and give it to authorised collectors.</li><li>Keep drains and public spaces free of plastic and dumped waste.</li><li>Use complaint channels and take part in ward cleanliness campaigns.</li></ul></article>
   <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>Swachh Survekshan 2023</h3><p><b>Rank 77 among 446 major cities</b> (population above one lakh), as reported in January 2024. Patna also received a <b>Water Plus</b> certification in that edition, recognising safe wastewater and sanitation practices.</p><div class="note">Rank is edition-specific: it is the 2023 result, not a current 2025–26 rank.</div></article>
- </div><div class="footer"><span>Patna · Bihar</span><span>05 / 10</span></div>
+ </div><div class="footer"><span>Patna · Bihar</span><span>05 / 11</span></div>
 </section>
 
 <section class="slide">
@@ -146,7 +155,7 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Itanagar Municipal Corporation</h3><ul><li>Plans municipal waste collection, street cleaning and public sanitation.</li><li>Can strengthen segregation, composting and safe transfer of collected waste.</li><li>Needs coordinated action to prevent litter and protect drains and waterways.</li></ul></article>
   <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>Protect the hill environment</h3><ul><li>Keep plastic and household waste out of drains and streams.</li><li>Use community clean-up drives in markets, neighbourhoods and public areas.</li><li>Separate biodegradable waste for composting wherever facilities are available.</li></ul></article>
   <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>Rank verification</h3><p>No verified city-specific national rank for Itanagar is quoted here. Its progress should be assessed using the official Swachh Survekshan city result for the relevant edition and population category.</p><div class="note">Good governance focus: dependable collection routes, suitable waste-processing capacity and preventing litter from entering natural drainage systems.</div></article>
- </div><div class="footer"><span>Itanagar · Arunachal Pradesh</span><span>06 / 10</span></div>
+ </div><div class="footer"><span>Itanagar · Arunachal Pradesh</span><span>06 / 11</span></div>
 </section>
 
 <section class="slide">
@@ -155,7 +164,7 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   <article class="card"><span class="pill">MUNICIPAL ROLE</span><h3>Greater Hyderabad Municipal Corporation</h3><ul><li>Manages large-scale door-to-door waste collection and street sweeping.</li><li>Uses sanitation teams and municipal systems for waste transport and processing.</li><li>Promotes segregation, recycling, public toilets and cleaner public spaces.</li></ul></article>
   <article class="card"><span class="pill">PUBLIC PARTICIPATION</span><h3>A city-wide effort</h3><ul><li>Residents should segregate wet, dry and domestic hazardous waste.</li><li>Communities, schools and businesses can reduce single-use plastic.</li><li>Citizens can report missed collection and illegal dumping to civic authorities.</li></ul></article>
   <article class="card wide"><span class="pill">CLEANLINESS ACHIEVEMENT / RANK</span><h3>Swachh Survekshan 2023</h3><p><b>Hyderabad was reported as India's 9th cleanest city</b> in the 2023 survey and received a <b>5-star Garbage-Free City</b> rating, according to contemporary reporting.</p><div class="note">These are 2023 results. Do not present them as the latest 2025–26 rank.</div></article>
- </div><div class="footer"><span>Hyderabad · Telangana</span><span>07 / 10</span></div>
+ </div><div class="footer"><span>Hyderabad · Telangana</span><span>07 / 11</span></div>
 </section>
 
 <section class="slide">
@@ -168,7 +177,7 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   <article class="card"><span class="pill">MEASUREMENT</span><h3>Track real outcomes</h3><p>Measure collection coverage, segregation, waste processing, clean public spaces and citizen feedback—not just slogans.</p></article>
  </div>
  <div class="note">Ranking note: Swachh Survekshan 2025–26 uses population categories and multiple award categories. A single rank cannot fairly compare every city. The city-specific older results shown in this presentation are clearly labelled by year.</div>
- <div class="footer"><span>Comparison · Shared lessons</span><span>08 / 10</span></div>
+ <div class="footer"><span>Comparison · Shared lessons</span><span>08 / 11</span></div>
 </section>
 
 <section class="slide hero">
@@ -180,7 +189,7 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   <div class="meta"><span class="tag">BE RESPONSIBLE</span><span class="tag">KEEP IT CLEAN</span><span class="tag">MAKE INDIA PROUD</span></div>
  </div>
  <div class="hero-art">🌱</div>
- <div class="footer"><span>Thank you</span><span>09 / 10</span></div>
+ <div class="footer"><span>Thank you</span><span>09 / 11</span></div>
 </section>
 
 <section class="slide sources">
@@ -196,12 +205,30 @@ p,li{font-size:clamp(14px,1.25vw,18px);line-height:1.55;color:#36534a}
   </ol>
  </div>
  <div class="note">Important: The latest national survey is 2025–26. This deck does not invent current ranks for Imphal or Itanagar; older city results are labelled with their survey year. Verify each city's latest detailed dashboard entry before quoting a 2025–26 rank.</div>
- <div style="margin-top:24px;padding:20px 22px;border-radius:18px;background:linear-gradient(110deg,#0b6247,#123b2e);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><div style="font-size:10px;letter-spacing:.2em;color:#bde8ca;font-weight:800">MADE BY</div><div style="font-size:clamp(22px,3vw,34px);font-weight:900;letter-spacing:.04em;margin-top:5px">SHUBH DODIYA</div></div></div>
- <div class="footer"><span>References · Made by Shubh Dodiya</span><span>10 / 10</span></div>
+ <div class="footer"><span>References · Sources and fact checking</span><span>10 / 11</span></div>
+</section>
+
+<section class="slide roster">
+ <div class="kicker">Our team · Class presentation</div>
+ <h2>Students & Roll Numbers</h2>
+ <p class="subtitle">The people behind this Good Governance Model presentation.</p>
+ <div class="roster-grid">
+  <div class="roster-item"><span class="roll">10</span><span class="student">Daya</span></div>
+  <div class="roster-item"><span class="roll">11</span><span class="student">Arya</span></div>
+  <div class="roster-item"><span class="roll">12</span><span class="student">Ajay</span></div>
+  <div class="roster-item"><span class="roll">13</span><span class="student">Aum</span></div>
+  <div class="roster-item"><span class="roll">14</span><span class="student">Anshi</span></div>
+  <div class="roster-item"><span class="roll">15</span><span class="student">Shubh</span></div>
+  <div class="roster-item"><span class="roll">16</span><span class="student">Viraj</span></div>
+  <div class="roster-item"><span class="roll">17</span><span class="student">Heta</span></div>
+  <div class="roster-item"><span class="roll">18</span><span class="student">Kavya</span></div>
+ </div>
+ <div class="made-by">MADE BY <strong>SHUBH DODIYA</strong></div>
+ <div class="footer"><span>Good Governance Model · Clean Cities, Strong Communities</span><span>11 / 11</span></div>
 </section>
 </main>
 <div class="controls">
- <button id="prev" aria-label="Previous slide">← Back</button><span class="counter" id="counter">1 / 10</span><button id="next" aria-label="Next slide">Next →</button>
+ <button id="prev" aria-label="Previous slide">← Back</button><span class="counter" id="counter">1 / 11</span><button id="next" aria-label="Next slide">Next →</button>
 </div>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
